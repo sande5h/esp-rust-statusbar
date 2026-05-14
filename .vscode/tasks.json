@@ -1,0 +1,82 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "newPort",
+      "type": "command",
+      "command": "shellCommand.execute",
+      "args": {
+        "command": "powershell -NoProfile -Command \"[System.IO.Ports.SerialPort]::GetPortNames() | Where-Object { $_ -ne 'COM1' } | Sort-Object\"",
+        "description": "Select serial port (saved for future flashes)"
+      }
+    },
+    {
+      "id": "newMcu",
+      "type": "pickString",
+      "description": "Select target MCU (rewrites .cargo/config.toml; next build is full recompile)",
+      "options": ["esp32", "esp32s2", "esp32s3", "esp32c2", "esp32c3", "esp32c6", "esp32h2"],
+      "default": "esp32s3"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "ESP: Select Port",
+      "type": "shell",
+      "command": "Set-Content -Path .vscode/port.txt -Value '${input:newPort}' -NoNewline; Write-Host \"Port set to: ${input:newPort}\"",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": [],
+      "options": { "statusbar": { "label": "$(plug) Port" } }
+    },
+    {
+      "label": "ESP: Select MCU",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .vscode/set-mcu.ps1 -Mcu ${input:newMcu}",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": [],
+      "options": { "statusbar": { "label": "$(circuit-board) MCU" } }
+    },
+    {
+      "label": "ESP: Build",
+      "type": "shell",
+      "command": "cargo build",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": ["$rustc"],
+      "options": { "statusbar": { "label": "$(tools) Build" } }
+    },
+    {
+      "label": "ESP: Flash",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .vscode/flash.ps1 -Mode flash",
+      "dependsOn": "ESP: Build",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": [],
+      "options": { "statusbar": { "label": "$(zap) Flash" } }
+    },
+    {
+      "label": "ESP: Flash + Monitor",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .vscode/flash.ps1 -Mode flash-monitor",
+      "dependsOn": "ESP: Build",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": [],
+      "options": { "statusbar": { "label": "$(rocket) Flash+Mon" } }
+    },
+    {
+      "label": "ESP: Monitor",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .vscode/flash.ps1 -Mode monitor",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": [],
+      "options": { "statusbar": { "label": "$(eye) Monitor" } }
+    },
+    {
+      "label": "ESP: Clean",
+      "type": "shell",
+      "command": "cargo clean",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": [],
+      "options": { "statusbar": { "label": "$(trash) Clean" } }
+    }
+  ]
+}
