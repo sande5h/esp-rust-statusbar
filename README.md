@@ -4,10 +4,6 @@ Drop-in VS Code status-bar workflow for [esp-rs](https://github.com/esp-rs) Rust
 
 Adds these buttons to the bottom of VS Code:
 
-```
-[🔌 Port]  [💾 MCU]  [⚙ Build]  [⚡ Flash]  [🚀 Flash+Mon]  [👁 Monitor]  [🗑 Clean]
-```
-
 ![Status bar buttons](images/bar_image.jpeg)
 
 - **Port** — dropdown of currently-connected COM ports (auto-detected, filters out `COM1`)
