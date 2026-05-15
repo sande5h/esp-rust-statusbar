@@ -8,6 +8,8 @@ Adds these buttons to the bottom of VS Code:
 [🔌 Port]  [💾 MCU]  [⚙ Build]  [⚡ Flash]  [🚀 Flash+Mon]  [👁 Monitor]  [🗑 Clean]
 ```
 
+![Status bar buttons](images/bar_image.jpeg)
+
 - **Port** — dropdown of currently-connected COM ports (auto-detected, filters out `COM1`)
 - **MCU** — pick from `esp32 / s2 / s3 / c2 / c3 / c6 / h2`; rewrites `.cargo/config.toml` automatically
 - **Build / Flash / Flash+Monitor / Monitor / Clean** — read saved port + MCU, run silently
@@ -62,6 +64,8 @@ These get installed automatically (unless you pass `-SkipExtensions`):
 - [`actboy168.tasks`](https://marketplace.visualstudio.com/items?itemName=actboy168.tasks) — surfaces tasks as status-bar buttons
 - [`augustocdias.tasks-shell-input`](https://marketplace.visualstudio.com/items?itemName=augustocdias.tasks-shell-input) — populates the COM-port dropdown from a live shell command
 
+![Required extensions](images/extension.jpeg)
+
 ## How it works (internals)
 
 ```
@@ -72,6 +76,8 @@ These get installed automatically (unless you pass `-SkipExtensions`):
 ├── port.txt         # Cached serial port (e.g. "COM38")
 └── mcu.txt          # Cached MCU (e.g. "esp32s3")
 ```
+
+![.vscode files dropped in by the installer](images/files.jpeg)
 
 `flash.ps1` reads the binary name from `Cargo.toml`'s `[package] name` so the same scripts work in any ESP-Rust project without edits.
 
